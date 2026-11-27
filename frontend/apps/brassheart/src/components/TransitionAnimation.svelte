@@ -1,5 +1,9 @@
 <script lang="ts">
-	import { SpineProvider, SpineTrack } from 'pixi-svelte';
+	// Placeholder scene change: a short furnace-glow flash over the screen, then continue.
+	import { Rectangle } from 'pixi-svelte';
+	import { OnMount } from 'components-shared';
+	import { waitForTimeout } from 'utils-shared/wait';
+
 	import { getContext } from '../game/context';
 
 	type Props = {
@@ -10,17 +14,10 @@
 	const context = getContext();
 </script>
 
-<SpineProvider
-	key="transition"
-	x={context.stateLayoutDerived.canvasSizes().width * 0.5}
-	y={context.stateLayoutDerived.canvasSizes().height * 0.5}
-	height={context.stateLayoutDerived.canvasSizes().height * 1.7}
->
-	<SpineTrack
-		trackIndex={0}
-		animationName={'animation'}
-		listener={{
-			complete: props.oncomplete,
-		}}
-	/>
-</SpineProvider>
+<Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0x8a3a0a} backgroundAlpha={0.9} />
+<OnMount
+	onmount={async () => {
+		await waitForTimeout(700);
+		props.oncomplete();
+	}}
+/>

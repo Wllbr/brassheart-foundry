@@ -12,6 +12,10 @@ if [ ! -d "$SDK/.git" ]; then
 fi
 git -C "$SDK" fetch --depth 1 origin "$SDK_COMMIT" 2>/dev/null || true
 git -C "$SDK" checkout -q "$SDK_COMMIT"
+# The SDK's rules/pay-table modals print a "ADD YOUR ..." placeholder line; our content replaces it.
+sed -i '/<span>ADD YOUR \(GAME RULES\|PAY TABLE\)<\/span>/d' \
+  "$SDK/packages/components-ui-html/src/components/ModalGameRules.svelte" \
+  "$SDK/packages/components-ui-html/src/components/ModalPayTable.svelte"
 
 # Our app lives in this repo; copy it into the SDK workspace (turbo/vite don't follow symlinked apps).
 # Re-run this script (or ./frontend/build.sh) after editing frontend/apps/brassheart.

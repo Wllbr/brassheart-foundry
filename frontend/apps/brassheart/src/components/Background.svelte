@@ -1,34 +1,19 @@
 <script lang="ts">
-	import { Rectangle, SpineProvider, SpineTrack } from 'pixi-svelte';
+	// Placeholder foundry backdrop (flat colours) until the AI art pass replaces it.
+	import { Rectangle } from 'pixi-svelte';
 	import { FadeContainer } from 'components-pixi';
 	import { SECOND } from 'constants-shared/time';
 
 	import { getContext } from '../game/context';
 
 	const context = getContext();
-	const backgroundProps = $derived(
-		context.stateLayoutDerived.normalBackgroundLayout({ scale: 0.5 }),
-	);
-	const showBaseBackground = $derived(context.stateGame.gameType === 'basegame');
-	const showFeatureBackground = $derived(context.stateGame.gameType === 'freegame');
+	const size = $derived(context.stateLayoutDerived.canvasSizes());
+	const inPour = $derived(context.stateGame.gameType !== 'basegame');
 </script>
 
-<Rectangle {...context.stateLayoutDerived.canvasSizes()} backgroundColor={0x000000} zIndex={-3} />
-
-<FadeContainer show={showBaseBackground} duration={SECOND} zIndex={-2}>
-	<SpineProvider key="foregroundAnimation" {...backgroundProps}>
-		<SpineTrack trackIndex={0} animationName={'idle'} loop />
-	</SpineProvider>
-	<SpineProvider key="foregroundAnimation" {...backgroundProps}>
-		<SpineTrack trackIndex={0} animationName={'dust'} loop />
-	</SpineProvider>
-</FadeContainer>
-
-<FadeContainer show={showFeatureBackground} duration={SECOND} zIndex={-1}>
-	<SpineProvider key="foregroundFeatureAnimation" {...backgroundProps}>
-		<SpineTrack trackIndex={0} animationName={'idle'} loop />
-	</SpineProvider>
-	<SpineProvider key="foregroundFeatureAnimation" {...backgroundProps}>
-		<SpineTrack trackIndex={0} animationName={'dust'} loop />
-	</SpineProvider>
+<Rectangle {...size} backgroundColor={0x140b06} zIndex={-3} />
+<!-- furnace glow along the floor -->
+<Rectangle x={0} y={size.height * 0.62} width={size.width} height={size.height * 0.38} backgroundColor={0x3a1606} backgroundAlpha={0.85} zIndex={-2} />
+<FadeContainer show={inPour} duration={SECOND} zIndex={-1}>
+	<Rectangle {...size} backgroundColor={0x5a1f04} backgroundAlpha={0.45} />
 </FadeContainer>

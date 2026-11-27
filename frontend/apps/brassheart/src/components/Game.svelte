@@ -24,6 +24,7 @@
 	import Transition from './Transition.svelte';
 	import Furnace from './Furnace.svelte';
 	import Banner from './Banner.svelte';
+	import RulesContent from './RulesContent.svelte';
 
 	const context = getContext();
 
@@ -91,6 +92,7 @@
 
 <Modals>
 	{#snippet version()}
-		<GameVersion version="0.0.0" />
+		<RulesContent />
+		<GameVersion version="0.1.0" />
 	{/snippet}
 </Modals>
