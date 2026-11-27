@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SUBLEVEL (prototype)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0507; overflow: hidden; font-family: "Courier New", monospace; color: #f4f1ea; }
+  canvas { display: block; position: fixed; inset: 0; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; align-items: center; justify-content: center;
+         flex-wrap: wrap; padding: 10px 12px 14px; background: linear-gradient(transparent, rgba(0,0,0,0.85) 30%); }
+  .box { background: #111; border: 2px solid #3a3a3a; border-radius: 8px; padding: 6px 12px; min-width: 110px; text-align: center; }
+  .box small { display: block; font-size: 10px; color: #9a9080; letter-spacing: 1px; }
+  .box b { font-size: 18px; }
+  button { font-family: Impact, sans-serif; letter-spacing: 1px; cursor: pointer; border: none; border-radius: 8px; color: #111; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .small { background: #d9d2c4; padding: 10px 12px; font-size: 15px; }
+  .small.on { background: #ffb02e; }
+  #spin { width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff6b6b, #a81616);
+          color: #fff; font-size: 20px; line-height: 1; box-shadow: 0 6px 0 #5a0b0b, 0 0 0 5px #222; }
+  #spin:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #5a0b0b, 0 0 0 5px #222; }
+  #bet-wrap { display: flex; align-items: center; gap: 6px; }
+  #bet-wrap button { width: 34px; height: 34px; font-size: 20px; background: #d9d2c4; }
+  #buymenu { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 5; }
+  #buymenu.open { display: flex; }
+  .menu { background: #f4f1ea; color: #111; border-radius: 10px; padding: 18px; max-width: 760px; width: 92%; }
+  .menu h2 { font-family: Impact, sans-serif; margin: 0 0 4px; letter-spacing: 1px; }
+  .menu p.sub { margin: 0 0 14px; font-size: 13px; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; }
+  .card { flex: 1 1 200px; border: 3px solid #111; border-radius: 8px; padding: 12px; cursor: pointer; background: #fff; }
+  .card:hover { background: #fff7d6; }
+  .card h3 { font-family: Impact, sans-serif; margin: 0 0 6px; font-size: 22px; letter-spacing: 1px; }
+  .card .cost { font-weight: bold; font-size: 20px; color: #a81616; }
+  .card ul { padding-left: 18px; margin: 8px 0 0; font-size: 12px; }
+  #closebuy { margin-top: 14px; background: #111; color: #f4f1ea; padding: 8px 16px; font-size: 16px; }
+  #note { position: fixed; top: 6px; right: 8px; font-size: 10px; color: rgba(255,255,255,0.35); pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="note">PROTOTYPE · demo credits only · art drawn in code</div>
+<div id="bar">
+  <div class="box"><small>SALARY</small><b id="bal">$10,000.00</b></div>
+  <div id="bet-wrap"><button id="minus">-</button><div class="box"><small>BET</small><b id="bet">$1.00</b></div><button id="plus">+</button></div>
+  <button id="spin">PUNCH<br>IN</button>
+  <button id="buy" class="small">BUY</button>
+  <button id="turbo" class="small">TURBO</button>
+  <button id="snd" class="small">SOUND ON</button>
+</div>
+<div id="buymenu">
+  <div class="menu">
+    <h2>ACQUISITIONS</h2>
+    <p class="sub">Skip straight to a bonus. Each tier is priced at its simulated average (draft prices).</p>
+    <div class="cards">
+      <div class="card" data-tier="0"><h3>OVERTIME</h3><div class="cost">$70.00</div>
+        <ul><li>10 spins from B3</li><li>Depth and the Earnings multiplier persist between spins</li></ul></div>
+      <div class="card" data-tier="1"><h3>RESTRUCTURING</h3><div class="cost">$600.00</div>
+        <ul><li>10 spins from B6</li><li>Multiplier wilds leave sticky desks</li></ul></div>
+      <div class="card" data-tier="2"><h3>HOSTILE TAKEOVER</h3><div class="cost">$1,600.00</div>
+        <ul><li>10 spins from B9</li><li>Sticky desks, and every Keycard fires a low symbol</li></ul></div>
+    </div>
+    <button id="closebuy">CANCEL</button>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
