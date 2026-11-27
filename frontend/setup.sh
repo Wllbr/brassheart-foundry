@@ -19,13 +19,17 @@ APP="$SDK/apps/brassheart"
 [ -L "$APP" ] && rm "$APP"
 mkdir -p "$APP"
 cp -r "$HERE/apps/brassheart/." "$APP/"
+rm -rf "$APP/src" && cp -r "$HERE/apps/brassheart/src" "$APP/src"   # drop files deleted from the repo
 
 # TEMPORARY placeholder UI/effects assets: borrowed from the SDK's sample "lines" app so the game runs.
 # They are NOT ours and must all be replaced by our own art before submission (symbols are already
 # drawn in code). They only exist inside .sdk/, never in git.
-if [ ! -d "$APP/static" ]; then
-  cp -r "$SDK/apps/lines/static" "$APP/static"
+mkdir -p "$APP/static"
+if [ ! -d "$APP/static/assets" ]; then
+  cp -r "$SDK/apps/lines/static/." "$APP/static/"
 fi
+# Demo book pools for the no-RGS browser preview (see src/game/demoRgs.ts).
+mkdir -p "$APP/static/demo" && cp "$HERE/demo/"*.json "$APP/static/demo/"
 
 (cd "$SDK" && pnpm install --no-frozen-lockfile)
 echo

@@ -10,8 +10,11 @@ import { stateApp } from './stateApp';
 
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { i18nDerived } from '../i18n/i18nDerived';
+import { stateMeta } from 'state-shared';
+import { betModeMeta } from './betModeMeta';
 
 export const setContext = () => {
+	stateMeta.betModeMeta = betModeMeta;
 	setContextEventEmitter<EmitterEvent>({ eventEmitter });
 	setContextXstate({ stateXstate, stateXstateDerived });
 	setContextLayout({ stateLayout, stateLayoutDerived });
