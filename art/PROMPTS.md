@@ -64,9 +64,10 @@ objects (warmer, richer, bigger). Specials glow.
 
 | id | prompt |
 | --- | --- |
+| win_nice | The exact words "NICE WIN" in bold riveted copper letters on a small neat copper plaque with four bolts, a few sparks |
 | win_big | The exact words "BIG WIN" in huge bold riveted brass letters on a hammered copper plaque with bolts, sparks flying, warm glow |
 | win_mega | The exact words "MEGA WIN" in huge bold molten-gold letters on a larger ornate copper and brass plaque with gears on each side, sparks and steam |
-| win_epic | The exact words "EPIC WIN" in huge bold white-hot glowing gold letters on a grand brass plaque with pipes and gauges, molten drips, intense sparks |
+| win_huge | The exact words "HUGE WIN" in huge bold white-hot glowing gold letters on a grand brass plaque with pipes and gauges, molten drips, intense sparks |
 | win_max | The exact words "MAX WIN" in huge bold blazing white-gold letters on the grandest gilded brass plaque with a glowing heart emblem, explosion of sparks |
 | card_pour | The exact words "THE POUR" in bold molten-orange glowing letters on a dark iron plaque with brass rivets |
 | card_double | The exact words "DOUBLE POUR" in bold molten-orange glowing letters on a dark iron plaque with brass rivets and two crucible emblems |
