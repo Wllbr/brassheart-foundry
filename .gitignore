@@ -1,0 +1,16 @@
+# Math SDK outputs (regenerate with math/run.sh; publish files are large)
+math/games/brassheart_foundry/library/
+math/.sdk/
+__pycache__/
+*.pyc
+# Frontend
+frontend/.sdk/
+node_modules/
+.svelte-kit/
+build/
+dist/
+.DS_Store
+.env
+# frontend production build (regenerate with frontend/build.sh)
+frontend/dist/
+.turbo/
