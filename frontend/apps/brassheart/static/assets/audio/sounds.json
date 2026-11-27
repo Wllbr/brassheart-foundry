@@ -1,0 +1,383 @@
+{
+	"sprite": {
+		"bgm_freespin": [
+			0.0,
+			46451.61,
+			true
+		],
+		"bgm_main": [
+			47451.61,
+			57599.977,
+			true
+		],
+		"bgm_winlevel_big": [
+			106051.587,
+			8000.0,
+			true
+		],
+		"bgm_winlevel_epic": [
+			115051.587,
+			8000.0,
+			true
+		],
+		"bgm_winlevel_max": [
+			124051.587,
+			8000.0,
+			true
+		],
+		"bgm_winlevel_mega": [
+			133051.587,
+			8000.0,
+			true
+		],
+		"bgm_winlevel_superwin": [
+			142051.587,
+			8000.0,
+			true
+		],
+		"jng_intro_fs": [
+			151051.587,
+			3600.0
+		],
+		"sfx_anticipation": [
+			155651.587,
+			7500.0
+		],
+		"sfx_anticipation_start": [
+			164151.587,
+			1000.0
+		],
+		"sfx_bigwin_coinloop": [
+			166151.587,
+			8000.0,
+			true
+		],
+		"sfx_btn_general": [
+			175151.587,
+			50.0
+		],
+		"sfx_btn_spin": [
+			176201.587,
+			900.0
+		],
+		"sfx_fs_respins": [
+			178101.587,
+			880.0
+		],
+		"sfx_multiplier_combine_a": [
+			179981.587,
+			900.0
+		],
+		"sfx_multiplier_combine_b": [
+			181881.587,
+			900.0
+		],
+		"sfx_multiplier_explosion_a": [
+			183781.587,
+			2899.977
+		],
+		"sfx_multiplier_explosion_b": [
+			187681.565,
+			2899.977
+		],
+		"sfx_multiplier_explosion_c": [
+			191581.542,
+			3300.0
+		],
+		"sfx_multiplier_landing": [
+			195881.542,
+			500.0
+		],
+		"sfx_multiplier_reset": [
+			197381.542,
+			500.0
+		],
+		"sfx_multiplier_up": [
+			198881.542,
+			2310.0
+		],
+		"sfx_multiplier_update": [
+			202191.542,
+			150.0
+		],
+		"sfx_multiplier_win": [
+			203341.542,
+			2700.0
+		],
+		"sfx_reel_stop_1": [
+			207041.542,
+			349.977
+		],
+		"sfx_reel_stop_2": [
+			208391.519,
+			349.977
+		],
+		"sfx_reel_stop_3": [
+			209741.497,
+			349.977
+		],
+		"sfx_reel_stop_4": [
+			211091.474,
+			349.977
+		],
+		"sfx_reel_stop_5": [
+			212441.451,
+			349.977
+		],
+		"sfx_royals_landing": [
+			213791.429,
+			400.0
+		],
+		"sfx_scatter_reveal": [
+			215191.429,
+			3019.977
+		],
+		"sfx_scatter_stop_1": [
+			219211.406,
+			699.977
+		],
+		"sfx_scatter_stop_2": [
+			220911.383,
+			699.977
+		],
+		"sfx_scatter_stop_3": [
+			222611.361,
+			699.977
+		],
+		"sfx_scatter_stop_4": [
+			224311.338,
+			699.977
+		],
+		"sfx_scatter_stop_5": [
+			226011.315,
+			699.977
+		],
+		"sfx_scatter_win": [
+			227711.293,
+			3060.0
+		],
+		"sfx_scatter_win_v2": [
+			231771.293,
+			3299.977
+		],
+		"sfx_superfreespin": [
+			236071.27,
+			3000.0
+		],
+		"sfx_symbols_landing": [
+			240071.27,
+			200.0
+		],
+		"sfx_wild_explode": [
+			241271.27,
+			2500.0
+		],
+		"sfx_winlevel_end": [
+			244771.27,
+			2899.977
+		],
+		"sfx_winlevel_nice": [
+			248671.247,
+			2640.0
+		],
+		"sfx_winlevel_small": [
+			252311.247,
+			2570.0
+		],
+		"sfx_winlevel_standard": [
+			255881.247,
+			2710.0
+		],
+		"sfx_winlevel_substantial": [
+			259591.247,
+			2780.0
+		],
+		"sfx_youwon_panel": [
+			263371.247,
+			3249.955
+		],
+		"tumble_win_1": [
+			267621.202,
+			2400.0
+		],
+		"tumble_win_2": [
+			271021.202,
+			2400.0
+		],
+		"tumble_win_3": [
+			274421.202,
+			2400.0
+		],
+		"tumble_win_4": [
+			277821.202,
+			2400.0
+		],
+		"tumble_win_5": [
+			281221.202,
+			2400.0
+		]
+	},
+	"src": [
+		"./assets/audio/sounds.ogg",
+		"./assets/audio/sounds.m4a",
+		"./assets/audio/sounds.mp3"
+	],
+	"config": {
+		"bgm_freespin": {
+			"volume": 0.6
+		},
+		"bgm_main": {
+			"volume": 0.6
+		},
+		"bgm_winlevel_big": {
+			"volume": 1
+		},
+		"bgm_winlevel_epic": {
+			"volume": 1
+		},
+		"bgm_winlevel_max": {
+			"volume": 1
+		},
+		"bgm_winlevel_mega": {
+			"volume": 1
+		},
+		"bgm_winlevel_superwin": {
+			"volume": 1
+		},
+		"jng_intro_fs": {
+			"volume": 1
+		},
+		"sfx_anticipation": {
+			"volume": 1
+		},
+		"sfx_anticipation_start": {
+			"volume": 1
+		},
+		"sfx_bigwin_coinloop": {
+			"volume": 1
+		},
+		"sfx_btn_general": {
+			"volume": 1
+		},
+		"sfx_btn_spin": {
+			"volume": 1
+		},
+		"sfx_fs_respins": {
+			"volume": 1
+		},
+		"sfx_multiplier_combine_a": {
+			"volume": 1
+		},
+		"sfx_multiplier_combine_b": {
+			"volume": 1
+		},
+		"sfx_multiplier_explosion_a": {
+			"volume": 1
+		},
+		"sfx_multiplier_explosion_b": {
+			"volume": 1
+		},
+		"sfx_multiplier_explosion_c": {
+			"volume": 1
+		},
+		"sfx_multiplier_landing": {
+			"volume": 1
+		},
+		"sfx_multiplier_reset": {
+			"volume": 1
+		},
+		"sfx_multiplier_up": {
+			"volume": 1
+		},
+		"sfx_multiplier_update": {
+			"volume": 1
+		},
+		"sfx_multiplier_win": {
+			"volume": 1
+		},
+		"sfx_reel_stop_1": {
+			"volume": 1
+		},
+		"sfx_reel_stop_2": {
+			"volume": 1
+		},
+		"sfx_reel_stop_3": {
+			"volume": 1
+		},
+		"sfx_reel_stop_4": {
+			"volume": 1
+		},
+		"sfx_reel_stop_5": {
+			"volume": 1
+		},
+		"sfx_royals_landing": {
+			"volume": 1
+		},
+		"sfx_scatter_reveal": {
+			"volume": 1
+		},
+		"sfx_scatter_stop_1": {
+			"volume": 1
+		},
+		"sfx_scatter_stop_2": {
+			"volume": 1
+		},
+		"sfx_scatter_stop_3": {
+			"volume": 1
+		},
+		"sfx_scatter_stop_4": {
+			"volume": 1
+		},
+		"sfx_scatter_stop_5": {
+			"volume": 1
+		},
+		"sfx_scatter_win": {
+			"volume": 1
+		},
+		"sfx_scatter_win_v2": {
+			"volume": 1
+		},
+		"sfx_superfreespin": {
+			"volume": 1
+		},
+		"sfx_symbols_landing": {
+			"volume": 1
+		},
+		"sfx_wild_explode": {
+			"volume": 1
+		},
+		"sfx_winlevel_end": {
+			"volume": 1
+		},
+		"sfx_winlevel_nice": {
+			"volume": 1
+		},
+		"sfx_winlevel_small": {
+			"volume": 1
+		},
+		"sfx_winlevel_standard": {
+			"volume": 1
+		},
+		"sfx_winlevel_substantial": {
+			"volume": 1
+		},
+		"sfx_youwon_panel": {
+			"volume": 1
+		},
+		"tumble_win_1": {
+			"volume": 1
+		},
+		"tumble_win_2": {
+			"volume": 1
+		},
+		"tumble_win_3": {
+			"volume": 1
+		},
+		"tumble_win_4": {
+			"volume": 1
+		},
+		"tumble_win_5": {
+			"volume": 1
+		}
+	}
+}
