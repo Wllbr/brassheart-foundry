@@ -22,20 +22,22 @@ Storybook locally or through the Stake Engine dev environment.
 - `src/components/Furnace.svelte`: the 5x5 furnace grid with locked rows, ingot values, Heat, respins, pressure
   gauge and the end-of-round tick-up. State in `src/game/stateFurnace.svelte.ts`.
 - `src/components/Banner.svelte`: feature call-outs (Steam Vent, Crucible, Hammer, new row, full furnace, max win).
-- `src/components/Symbol.svelte`: **placeholder symbols** drawn with Pixi graphics + text (ingots tinted bronze /
-  silver / gold with their value).
+- `src/components/Symbol.svelte`: the rendered symbol art with a code-driven win pulse and glow; ingots switch
+  bronze / silver / gold by value and show it in the gold bitmap font.
+- `src/components/Character.svelte`: Brassheart, the automaton smith, beside the reels on wide screens.
 
-## Placeholder art: must be replaced before submission
+## Art and sound: all our own
 
-- Symbols are drawn in code: swap `SYMBOL_LOOK` in `src/game/constants.ts` and `Symbol.svelte` for the final art.
-- Background, reel frame, big-win, coins, transitions, fonts and sounds are **borrowed from the SDK sample** by
-  `setup.sh` (copied into `apps/brassheart/static/`, git-ignored). Stake Engine refuses sample art, so every one of
-  them gets replaced with our own AI-made, hand-finished assets.
+Everything in `static/` is made by the scripts in [`art/tools`](../art/README.md): symbols, backgrounds, reel frame,
+logo, win plaques, coins, loading bar and the automaton are Blender renders; the gold number font, particles and
+"press anywhere" line are drawn in code; the 52 sounds are synthesized. `setup.sh` copies only our `static/` into the
+SDK workspace, plus Stake Engine's own `stake-engine-loader.gif`. No sample-game art is used.
 
 ## Next steps
 
 - Win celebrations per the design (quiet for wins at or below the bet; tiers at 1x / 5x / 20x / 100x / 500x) in
   `src/game/winLevelMap.ts`.
-- Intro / splash with feature cards, the automaton, row-open and Heat animations (Spine), particles.
+- Intro / splash with feature cards, row-open and Heat animations, more particles. A painted art pass can replace any
+  render one-for-one (ids in `art/PROMPTS.md`).
 - Buy menu text and confirmation for the 3x / 100x / 250x / 500x modes; social-mode wording ("Get", "play").
 - Rules and paytable screens from `math/README.md`.

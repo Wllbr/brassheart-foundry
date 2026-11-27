@@ -25,13 +25,10 @@ mkdir -p "$APP"
 cp -r "$HERE/apps/brassheart/." "$APP/"
 rm -rf "$APP/src" && cp -r "$HERE/apps/brassheart/src" "$APP/src"   # drop files deleted from the repo
 
-# TEMPORARY placeholder UI/effects assets: borrowed from the SDK's sample "lines" app so the game runs.
-# They are NOT ours and must all be replaced by our own art before submission (symbols are already
-# drawn in code). They only exist inside .sdk/, never in git.
-mkdir -p "$APP/static"
-if [ ! -d "$APP/static/assets" ]; then
-  cp -r "$SDK/apps/lines/static/." "$APP/static/"
-fi
+# Static files: all art and sound are our own (frontend/apps/brassheart/static, made by art/tools/*).
+# The only file taken from the SDK is Stake Engine's own loading animation, which the platform shows first.
+rm -rf "$APP/static" && cp -r "$HERE/apps/brassheart/static" "$APP/static"
+cp "$SDK/apps/lines/static/stake-engine-loader.gif" "$APP/static/"
 # Demo book pools for the no-RGS browser preview (see src/game/demoRgs.ts).
 mkdir -p "$APP/static/demo" && cp "$HERE/demo/"*.json "$APP/static/demo/"
 

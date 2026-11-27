@@ -1,12 +1,12 @@
 <script lang="ts">
-	// The Pour: 5 x 5 furnace grid drawn over the board. PLACEHOLDER art (graphics + text).
+	// The Pour: 5 x 5 furnace grid drawn over the board, with the rendered symbol art in each cell.
 	import _ from 'lodash';
-	import { Container, Rectangle, Text } from 'pixi-svelte';
+	import { BitmapText, Container, Rectangle, Sprite, Text } from 'pixi-svelte';
 	import { MainContainer } from 'components-layout';
 
 	import { getContext } from '../game/context';
 	import { stateFurnace } from '../game/stateFurnace.svelte';
-	import { SYMBOL_LOOK, ingotFill } from '../game/constants';
+	import { symbolKey } from '../game/constants';
 	import { formatX } from '../game/utils';
 	import config from '../game/config';
 
@@ -30,7 +30,8 @@
 {#if stateFurnace.show}
 	<MainContainer>
 		<Container x={origin.x} y={origin.y}>
-			<Rectangle x={-16} y={-16} width={W + 32} height={H + 32} borderRadius={20} backgroundColor={0x140c07} backgroundAlpha={0.96} borderColor={0xff7a1a} borderWidth={5} />
+			<Rectangle x={-18} y={-18} width={W + 36} height={H + 36} borderRadius={22} backgroundColor={0x140c07} backgroundAlpha={0.97} borderColor={0xd99a3a} borderWidth={6} />
+			<Rectangle x={-9} y={-9} width={W + 18} height={H + 18} borderRadius={16} backgroundAlpha={0} borderColor={0xff6a1a} borderWidth={2} />
 			{#each _.range(REELS) as reel}
 				{#each _.range(ROWS) as row}
 					{@const cell = cellAt(reel, row)}
@@ -38,33 +39,36 @@
 					<Container x={reel * CELL + CELL / 2} y={row * CELL + CELL / 2}>
 						<Rectangle
 							anchor={0.5}
-							width={CELL - 8}
-							height={CELL - 8}
+							width={CELL - 6}
+							height={CELL - 6}
 							borderRadius={12}
-							backgroundColor={cell ? (cell.type === 'I' ? ingotFill(cell.value / 100) : SYMBOL_LOOK[cell.type].fill) : locked ? 0x2a2a2a : 0x3b2212}
-							backgroundAlpha={locked && !cell ? 0.6 : 1}
-							borderColor={isHighlighted(reel, row) ? 0xffffff : 0x000000}
-							borderWidth={isHighlighted(reel, row) ? 6 : 2}
+							backgroundColor={locked ? 0x120c09 : 0x2a1509}
+							backgroundAlpha={locked ? 0.75 : 1}
+							borderColor={isHighlighted(reel, row) ? 0xffe08a : locked ? 0x3a2a20 : 0x8a5a2a}
+							borderWidth={isHighlighted(reel, row) ? 5 : 2}
 						/>
+						{#if isHighlighted(reel, row)}
+							<Sprite key="particle_glow.png" anchor={0.5} width={CELL * 1.5} height={CELL * 1.5} blendMode="add" alpha={0.8} />
+						{/if}
 						{#if cell}
-							<Text anchor={0.5} y={cell.value ? -13 : 0} text={SYMBOL_LOOK[cell.type].label} style={{ fontFamily: 'proxima-nova', fontSize: 12, fontWeight: '700', fill: 0x1a0a00 }} />
+							<Sprite key={symbolKey(cell.type, cell.value / 100)} anchor={0.5} width={CELL * 0.98} height={CELL * 0.98} />
 							{#if cell.value}
-								<Text anchor={0.5} y={13} text={formatX(cell.value)} style={{ fontFamily: 'proxima-nova', fontSize: 20, fontWeight: '800', fill: 0x1a0a00 }} />
+								<BitmapText anchor={0.5} y={2} text={formatX(cell.value)} style={{ fontFamily: 'gold', fontSize: 24, align: 'center' }} />
 							{/if}
 						{:else if locked}
-							<Text anchor={0.5} text="LOCKED" style={{ fontFamily: 'proxima-nova', fontSize: 14, fill: 0x777777 }} />
+							<Text anchor={0.5} text="LOCKED" style={{ fontFamily: 'proxima-nova', fontSize: 13, fontWeight: '700', fill: 0x6b5545, letterSpacing: 2 }} />
 						{/if}
 					</Container>
 				{/each}
 			{/each}
 
 			<!-- header: tier, Heat (only ever rises), respins, pressure gauge -->
-			<Text x={0} y={-104} text={stateFurnace.tierName.toUpperCase()} style={{ fontFamily: 'proxima-nova', fontSize: 30, fontWeight: '800', fill: 0xffc46b }} />
-			<Text x={W} y={-108} anchor={{ x: 1, y: 0 }} text={`HEAT x${stateFurnace.heat}`} style={{ fontFamily: 'proxima-nova', fontSize: 34, fontWeight: '900', fill: 0xff5a1f }} />
+			<BitmapText x={0} y={-110} text={stateFurnace.tierName.toUpperCase()} style={{ fontFamily: 'gold', fontSize: 36 }} />
+			<BitmapText x={W} y={-114} anchor={{ x: 1, y: 0 }} text={`HEAT X${stateFurnace.heat}`} style={{ fontFamily: 'gold', fontSize: 42 }} tint={0xff8a4a} />
 			<Text x={0} y={-58} text={`RESPINS ${stateFurnace.respins}`} style={{ fontFamily: 'proxima-nova', fontSize: 22, fontWeight: '700', fill: 0xffffff }} />
 			<Text x={W / 2} y={-58} anchor={{ x: 0.5, y: 0 }} text={`GAUGE ${Math.min(stateFurnace.gauge, 10)}/10`} style={{ fontFamily: 'proxima-nova', fontSize: 22, fontWeight: '700', fill: 0x9fd3ff }} />
 			{#if stateFurnace.tally > 0}
-				<Text x={W} y={-60} anchor={{ x: 1, y: 0 }} text={formatX(stateFurnace.tally)} style={{ fontFamily: 'proxima-nova', fontSize: 30, fontWeight: '900', fill: 0xffd34d }} />
+				<BitmapText x={W} y={-64} anchor={{ x: 1, y: 0 }} text={formatX(stateFurnace.tally)} style={{ fontFamily: 'gold', fontSize: 34 }} />
 			{/if}
 		</Container>
 	</MainContainer>

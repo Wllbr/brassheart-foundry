@@ -3,8 +3,8 @@
 </script>
 
 <script lang="ts">
-	// Short feature call-outs ("STEAM VENT!", "HEAT x3"). Placeholder styling.
-	import { Container, Rectangle, Text } from 'pixi-svelte';
+	// Short feature call-outs ("STEAM VENT!", "HEAT x3"). Gold lettering on a brass-edged plate.
+	import { BitmapText, Container, Rectangle } from 'pixi-svelte';
 	import { MainContainer } from 'components-layout';
 	import { waitForTimeout } from 'utils-shared/wait';
 	import { stateBet } from 'state-shared';
@@ -28,8 +28,8 @@
 {#if show}
 	<MainContainer>
 		<Container x={context.stateGameDerived.boardLayout().x} y={context.stateGameDerived.boardLayout().y - 330}>
-			<Rectangle anchor={0.5} width={620} height={84} borderRadius={18} backgroundColor={0x1b120b} backgroundAlpha={0.88} borderColor={0xff9a3c} borderWidth={4} />
-			<Text anchor={0.5} {text} style={{ fontFamily: 'proxima-nova', fontSize: 40, fontWeight: '800', fill: 0xffc46b, align: 'center' }} />
+			<Rectangle anchor={0.5} width={640} height={92} borderRadius={20} backgroundColor={0x1b0d07} backgroundAlpha={0.92} borderColor={0xd99a3a} borderWidth={5} />
+			<BitmapText anchor={0.5} text={text.toUpperCase()} style={{ fontFamily: 'gold', fontSize: 50, align: 'center' }} />
 		</Container>
 	</MainContainer>
 {/if}

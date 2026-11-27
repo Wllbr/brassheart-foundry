@@ -8,7 +8,7 @@
 </script>
 
 <script lang="ts">
-	import { Container, Rectangle, Text } from 'pixi-svelte';
+	import { Container, Sprite, Text } from 'pixi-svelte';
 	import { FadeContainer, WinCountUpProvider, ResponsiveBitmapText } from 'components-pixi';
 	import { waitForResolve, waitForTimeout } from 'utils-shared/wait';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
@@ -22,6 +22,16 @@
 	import { formatX } from '../game/utils';
 
 	const context = getContext();
+	const PLAQUES: Record<string, string> = {
+		nice: 'win_nice.png',
+		substantial: 'win_nice.png',
+		big: 'win_big.png',
+		superwin: 'win_huge.png',
+		mega: 'win_mega.png',
+		epic: 'win_mega.png',
+		max: 'win_max.png',
+	};
+	const plaqueKey = (alias: string) => PLAQUES[alias] ?? 'win_nice.png';
 
 	let show = $state(false);
 	let amount = $state(0);
@@ -64,11 +74,11 @@
 						y={context.stateGameDerived.boardLayout().y}
 					>
 						{#if winLevelData.text}
-							<!-- Placeholder celebration plaque until the AI art pass. -->
-							<Rectangle anchor={0.5} width={isBigWin ? 980 : 760} height={isBigWin ? 420 : 300} borderRadius={36} backgroundColor={0x1b120b} backgroundAlpha={0.92} borderColor={isBigWin ? 0xff9a3c : 0xc98a3a} borderWidth={8} />
-							<Text anchor={0.5} y={isBigWin ? -120 : -80} text={winLevelData.text} style={{ fontFamily: 'proxima-nova', fontSize: isBigWin ? 110 : 72, fontWeight: '900', fill: isBigWin ? 0xffc46b : 0xffe08a, align: 'center', stroke: { color: 0x4a1d05, width: 10 } }} />
-							<ResponsiveBitmapText anchor={0.5} y={isBigWin ? 20 : 10} maxWidth={isBigWin ? 900 : 700} text={bookEventAmountToCurrencyString(countUpAmount)} style={{ fontFamily: 'gold', fontSize: SYMBOL_SIZE * (isBigWin ? 1.4 : 1.1), align: 'center', fontWeight: 'bold', letterSpacing: 0 }} />
-							<Text anchor={0.5} y={isBigWin ? 140 : 100} text={formatX(countUpAmount) + ' BET'} style={{ fontFamily: 'proxima-nova', fontSize: 40, fontWeight: '700', fill: 0xf3e3c3, align: 'center' }} />
+							<!-- celebration plaque (Blender render, art/tools/render_ui.py), tier by alias -->
+							<Sprite key="particle_glow.png" anchor={0.5} y={isBigWin ? -40 : -20} width={isBigWin ? 1400 : 900} height={isBigWin ? 900 : 560} blendMode="add" tint={0xff7a2a} alpha={0.7} />
+							<Sprite key={plaqueKey(winLevelData.alias)} anchor={0.5} y={isBigWin ? -130 : -80} width={isBigWin ? 840 : 560} height={isBigWin ? 384 : 256} />
+							<ResponsiveBitmapText anchor={0.5} y={isBigWin ? 110 : 70} maxWidth={isBigWin ? 900 : 700} text={bookEventAmountToCurrencyString(countUpAmount)} style={{ fontFamily: 'gold', fontSize: SYMBOL_SIZE * (isBigWin ? 1.4 : 1.1), align: 'center', fontWeight: 'bold', letterSpacing: 0 }} />
+							<Text anchor={0.5} y={isBigWin ? 220 : 150} text={formatX(countUpAmount) + ' BET'} style={{ fontFamily: 'proxima-nova', fontSize: 40, fontWeight: '800', fill: 0xffe3b0, align: 'center', stroke: { color: 0x2a0f04, width: 6 } }} />
 						{:else}
 							<ResponsiveBitmapText
 								anchor={0.5}

@@ -80,29 +80,29 @@ export const zIndexes = {
 
 
 
-/**
- * PLACEHOLDER ART. Every symbol is drawn with Pixi graphics + text until the AI-made,
- * hand-finished art from the art pipeline lands. Swap this map for sprite/Spine entries then.
- */
-export type SymbolLook = { label: string; fill: number; text: number; shape: 'square' | 'round' | 'hex' };
-export const SYMBOL_LOOK: Record<string, SymbolLook> = {
-	L1: { label: 'RIVET', fill: 0x5b6470, text: 0xe8e8e8, shape: 'square' },
-	L2: { label: 'GAUGE', fill: 0x4c6a5c, text: 0xe8e8e8, shape: 'square' },
-	L3: { label: 'WRENCH', fill: 0x5a5170, text: 0xe8e8e8, shape: 'square' },
-	L4: { label: 'VALVE', fill: 0x6b4f43, text: 0xe8e8e8, shape: 'square' },
-	H1: { label: 'HEART', fill: 0xb3262e, text: 0xfff1d6, shape: 'round' },
-	H2: { label: 'LANTERN', fill: 0xc98a1b, text: 0x2a1a05, shape: 'round' },
-	H3: { label: 'PISTON', fill: 0x8a8f99, text: 0x1a1a1a, shape: 'round' },
-	H4: { label: 'GEAR', fill: 0xb8662e, text: 0xfff1d6, shape: 'round' },
-	W: { label: 'COG\nWILD', fill: 0x2e86c1, text: 0xffffff, shape: 'hex' },
-	I: { label: 'INGOT', fill: 0xff7a1a, text: 0x2a0d00, shape: 'hex' },
-	CR: { label: 'CRUCIBLE', fill: 0x7d1fa8, text: 0xffffff, shape: 'hex' },
-	HM: { label: 'HAMMER', fill: 0xe8c547, text: 0x1a1a1a, shape: 'hex' },
-	BL: { label: 'BELLOWS', fill: 0x3fa34d, text: 0xffffff, shape: 'hex' },
+/** Short names for the symbols, used by the furnace grid and rules. */
+export const SYMBOL_LABEL: Record<string, string> = {
+	L1: 'RIVET',
+	L2: 'GAUGE',
+	L3: 'WRENCH',
+	L4: 'VALVE',
+	H1: 'HEART',
+	H2: 'LANTERN',
+	H3: 'PISTON',
+	H4: 'GEAR',
+	W: 'COG WILD',
+	I: 'INGOT',
+	CR: 'CRUCIBLE',
+	HM: 'HAMMER',
+	BL: 'BELLOWS',
 };
 
-/** Ingot tint by value (x bet): bronze 1-5, silver 10-25, gold 50+. */
-export const ingotFill = (value: number) => (value >= 50 ? 0xffd34d : value >= 10 ? 0xd7dde3 : 0xcd7f32);
+/** Ingot metal by value (x bet): bronze 1-5, silver 10-25, gold 50+. */
+export const ingotMetal = (value: number) => (value >= 50 ? 'gold' : value >= 10 ? 'silver' : 'bronze');
+
+/** Atlas key of a symbol's rendered art (art/tools/render_symbols.py -> static/assets/brassheart/symbols.json). */
+export const symbolKey = (name: string, value = 0) =>
+	name === 'I' ? `sym_I_${ingotMetal(value)}.png` : SYMBOL_LABEL[name] ? `sym_${name}.png` : 'sym_L1.png';
 
 export const SCATTER_LAND_SOUND_MAP = {
 	1: 'sfx_scatter_stop_1',

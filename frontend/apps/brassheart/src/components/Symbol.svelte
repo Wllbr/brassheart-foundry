@@ -1,9 +1,9 @@
 <script lang="ts">
-	// PLACEHOLDER symbol: coloured tile + label. Replace with sprites/Spine when final art lands.
+	// Rendered symbol art (Blender, art/tools/render_symbols.py) with a code-driven win pulse and glow.
 	import { onMount } from 'svelte';
-	import { Container, Rectangle, Text } from 'pixi-svelte';
+	import { BitmapText, Container, Sprite } from 'pixi-svelte';
 
-	import { SYMBOL_SIZE, SYMBOL_LOOK, ingotFill } from '../game/constants';
+	import { SYMBOL_SIZE, symbolKey } from '../game/constants';
 	import type { SymbolState, RawSymbol } from '../game/types';
 	import { formatX } from '../game/utils';
 
@@ -17,23 +17,26 @@
 	};
 
 	const props: Props = $props();
-	const look = $derived(SYMBOL_LOOK[props.rawSymbol.name] ?? SYMBOL_LOOK.L1);
 	const value = $derived(typeof props.rawSymbol.prize === 'number' ? props.rawSymbol.prize : 0);
-	const fill = $derived(props.rawSymbol.name === 'I' && value ? ingotFill(value / 100) : look.fill);
-	const size = SYMBOL_SIZE * 0.88;
+	const key = $derived(symbolKey(props.rawSymbol.name, value / 100));
+	const size = SYMBOL_SIZE * 1.04;
 	const isWin = $derived(props.state === 'win');
 	let pulse = $state(1);
+	let glow = $state(0);
 
-	// Win state: a short pulse, then report completion (the board waits on it).
+	// Win state: a punchy pulse with a furnace glow behind, then report completion (the board waits on it).
 	$effect(() => {
 		if (props.state === 'win') {
 			let frame = 0;
 			const id = setInterval(() => {
 				frame += 1;
-				pulse = 1 + 0.08 * Math.sin((frame / 6) * Math.PI);
-				if (frame >= 24) {
+				const t = frame / 28;
+				pulse = 1 + 0.12 * Math.sin(t * Math.PI * 2) * (1 - t * 0.5);
+				glow = Math.sin(Math.min(1, t) * Math.PI);
+				if (frame >= 28) {
 					clearInterval(id);
 					pulse = 1;
+					glow = 0;
 					props.oncomplete?.();
 				}
 			}, 25);
@@ -46,27 +49,11 @@
 </script>
 
 <Container x={props.x ?? 0} y={props.y ?? 0} scale={pulse}>
-	<Rectangle
-		anchor={0.5}
-		width={size}
-		height={size}
-		borderRadius={look.shape === 'square' ? 10 : look.shape === 'round' ? size / 2.4 : 24}
-		backgroundColor={fill}
-		borderColor={isWin ? 0xffe08a : 0x1b120b}
-		borderWidth={isWin ? 6 : 3}
-	/>
-	<Text
-		anchor={0.5}
-		y={value ? -14 : 0}
-		text={look.label}
-		style={{ fontFamily: 'proxima-nova', fontSize: 18, fontWeight: '700', fill: look.text, align: 'center' }}
-	/>
+	{#if isWin}
+		<Sprite key="particle_glow.png" anchor={0.5} width={size * 1.5} height={size * 1.5} alpha={glow} blendMode="add" />
+	{/if}
+	<Sprite {key} anchor={0.5} width={size} height={size} />
 	{#if value}
-		<Text
-			anchor={0.5}
-			y={20}
-			text={formatX(value)}
-			style={{ fontFamily: 'proxima-nova', fontSize: 26, fontWeight: '800', fill: 0x1a0a00 }}
-		/>
+		<BitmapText anchor={0.5} y={SYMBOL_SIZE * 0.02} text={formatX(value)} style={{ fontFamily: 'gold', fontSize: 34, align: 'center' }} />
 	{/if}
 </Container>

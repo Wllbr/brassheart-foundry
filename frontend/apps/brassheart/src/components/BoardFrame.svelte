@@ -5,77 +5,53 @@
 </script>
 
 <script lang="ts">
-	import { Sprite, SpineProvider, SpineTrack } from 'pixi-svelte';
+	// Brass reel frame (Blender render, art/tools/render_ui.py). The window in the render is 12 x 7.2
+	// units and the board is 600 x 360, so 1 unit = 50 px; the render is 16.4 x 12 units with its
+	// centre 0.4 units above the window's centre.
+	import { onDestroy } from 'svelte';
+	import { Sprite } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
 
 	const context = getContext();
-	const SPINE_SCALE = { width: 0.62, height: 0.66 };
-	const SPRITE_SCALE = { width: 1.25, height: 0.72 };
-	const POSITION_ADJUSTMENT = 1.01;
+	const UNIT = 50;
+	const layout = $derived(context.stateGameDerived.boardLayout());
 
-	type AnimationName = 'reelhouse_glow_start' | 'reelhouse_glow_idle' | 'reelhouse_glow_exit';
-
-	let animationName = $state<AnimationName | undefined>(undefined);
-	let loop = $state(false);
+	let glow = $state(0);
+	let target = 0;
+	let t = 0;
+	const id = setInterval(() => {
+		t += 1;
+		const pulse = target ? 0.75 + 0.25 * Math.sin(t / 8) : 0;
+		glow += (pulse - glow) * 0.12;
+	}, 30);
+	onDestroy(() => clearInterval(id));
 
 	context.eventEmitter.subscribeOnMount({
-		boardFrameGlowShow: () => {
-			animationName = 'reelhouse_glow_start';
-			loop = false;
-		},
-		boardFrameGlowHide: () => {
-			if (animationName) animationName = 'reelhouse_glow_exit';
-		},
+		boardFrameGlowShow: () => (target = 1),
+		boardFrameGlowHide: () => (target = 0),
 	});
 </script>
 
-{#if animationName}
-	<SpineProvider
-		zIndex={-1}
-		key="reelhouse"
-		x={context.stateGameDerived.boardLayout().x * POSITION_ADJUSTMENT}
-		y={context.stateGameDerived.boardLayout().y * POSITION_ADJUSTMENT}
-		width={context.stateGameDerived.boardLayout().width * SPINE_SCALE.width}
-		height={context.stateGameDerived.boardLayout().height * SPINE_SCALE.height}
-	>
-		<SpineTrack
-			trackIndex={0}
-			{animationName}
-			{loop}
-			listener={{
-				complete: (entry) => {
-					if (entry.animation) {
-						if (entry.animation.name === 'reelhouse_glow_start') {
-							animationName = 'reelhouse_glow_idle';
-							loop = true;
-						}
-
-						if (entry.animation.name === 'reelhouse_glow_exit') {
-							animationName = undefined;
-							loop = false;
-						}
-					}
-				},
-			}}
-		/>
-	</SpineProvider>
+{#if glow > 0.01}
+	<Sprite
+		key="particle_glow.png"
+		anchor={0.5}
+		x={layout.x}
+		y={layout.y}
+		width={16.4 * UNIT * 1.35}
+		height={12 * UNIT * 1.5}
+		alpha={glow}
+		blendMode="add"
+		tint={0xff7a2a}
+	/>
 {/if}
 
 <Sprite
-	key="frame_bg.png"
+	key="ui_frame.png"
 	anchor={0.5}
-	x={context.stateGameDerived.boardLayout().x * POSITION_ADJUSTMENT}
-	y={context.stateGameDerived.boardLayout().y * POSITION_ADJUSTMENT}
-	width={context.stateGameDerived.boardLayout().width * SPRITE_SCALE.width}
-	height={context.stateGameDerived.boardLayout().width * SPRITE_SCALE.height}
-/>
-
-<Sprite
-	key="frame_edge.png"
-	anchor={0.5}
-	x={context.stateGameDerived.boardLayout().x * POSITION_ADJUSTMENT}
-	y={context.stateGameDerived.boardLayout().y * POSITION_ADJUSTMENT}
-	width={context.stateGameDerived.boardLayout().width * SPRITE_SCALE.width}
-	height={context.stateGameDerived.boardLayout().width * SPRITE_SCALE.height}
+	x={layout.x}
+	y={layout.y - 0.4 * UNIT}
+	width={16.4 * UNIT}
+	height={12 * UNIT}
 />
